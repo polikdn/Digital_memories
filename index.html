@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мой цифровой помощник — Локтева Екатерина Юрьевна</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Мой цифровой помощник</h1>
+    <p>Учитель: Локтева Екатерина Юрьевна</p>
+  </header>
+
+  <nav>
+    <button data-section="scenario">Сценарии уроков</button>
+    <button data-section="students">Список учеников</button>
+    <button data-section="inventory">Инвентарь</button>
+    <button data-section="reports">Отчёты</button>
+    <button data-section="stats">Статистика</button>
+  </nav>
+
+  <main>
+    <!-- === СЦЕНАРИИ === -->
+    <section id="scenario" class="active">
+      <h2>Сценарии уроков</h2>
+      <div class="scenario-controls">
+        <label>Класс:
+          <select id="classSelect"></select>
+        </label>
+        <label>Тема:
+          <input type="text" id="lessonTopic" placeholder="Например: Лёгкая атлетика">
+        </label>
+        <button id="generateScenario">Сгенерировать сценарий</button>
+        <button id="saveScenario">Сохранить сценарий</button>
+      </div>
+      <textarea id="scenarioText" rows="15" placeholder="Здесь появится сценарий..."></textarea>
+      <div class="scenario-actions">
+        <button id="exportScenarioPDF">Экспортировать в PDF</button>
+      </div>
+      <h3>Сохранённые сценарии</h3>
+      <ul id="scenarioList"></ul>
+    </section>
+
+    <!-- === СПИСОК УЧЕНИКОВ === -->
+    <section id="students">
+      <h2>Список учеников</h2>
+      <input type="file" id="uploadStudents" accept=".csv">
+      <button id="downloadStudents">Скачать CSV</button>
+      <table id="studentsTable">
+        <thead>
+          <tr><th>№</th><th>ФИО</th><th>Примечание</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- === ИНВЕНТАРЬ === -->
+    <section id="inventory">
+      <h2>Инвентарь</h2>
+      <div class="inventory-controls">
+        <input type="text" id="itemName" placeholder="Название предмета">
+        <input type="number" id="itemCount" placeholder="Количество">
+        <input type="text" id="itemLocation" placeholder="Место хранения">
+        <button id="addItem">Добавить</button>
+      </div>
+      <table id="inventoryTable">
+        <thead>
+          <tr><th>Название</th><th>Количество</th><th>Место хранения</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- === ОТЧЁТЫ === -->
+    <section id="reports">
+      <h2>Отчёты о занятиях</h2>
+      <div class="report-controls">
+        <input type="date" id="reportDate">
+        <input type="text" id="reportTitle" placeholder="Тема урока">
+        <textarea id="reportNotes" rows="5" placeholder="Описание занятия, результаты, заметки..."></textarea>
+        <button id="saveReport">Сохранить отчёт</button>
+        <button id="exportReportPDF">Экспортировать PDF</button>
+      </div>
+      <h3>Сохранённые отчёты</h3>
+      <ul id="reportList"></ul>
+    </section>
+
+    <!-- === СТАТИСТИКА === -->
+    <section id="stats">
+      <h2>Статистика занятий</h2>
+      <div id="statsContent">Здесь будет отображаться статистика по сценариям, посещаемости и активности.</div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Мой цифровой помощник — Локтева Е.Ю.</p>
+  </footer>
+
+  <script src="jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
